@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-body{margin:0;background:#0b1018;color:#eaf2ff;font:15px/1.5 system-ui,Arial}
+body{margin:1;background:#0b1018;color:#eaf2ff;font:15px/1.5 system-ui,Arial}
 .wrap{max-width:1300px;margin:auto;padding:20px}
 .top,.panel,.side{background:#121c29;border:1px solid #29394e;border-radius:16px}
 .top{padding:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
