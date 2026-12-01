@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Unity Editor Academy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">UNITY <b>//</b> EDITOR ACADEMY</div>
+    <div class="header-right">
+      <div class="timer">⏱ <b id="timer">00:00</b></div>
+      <div class="xp-box">
+        <div class="xp-row"><span class="muted small">MISSION XP</span><b id="xp">0/100</b></div>
+        <div class="progress"><div id="xpbar"></div></div>
+      </div>
+      <button class="icon-btn" title="Reset progress" onclick="resetProgress()">↻</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">RECRUIT TRAINING PROGRAM · MISSION 01</div>
+    <h1>Know the Editor.<br><span class="cyan">Own the Workflow.</span></h1>
+    <p class="muted">Explore Unity Editor, identify its windows, inspect 2D objects and import an asset. No game-building yet.</p>
+  </section>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="eyebrow">MISSION MAP</div>
+      <nav id="nav">
+        <button class="active" data-v="home">⌂ Command Center</button>
+        <button data-v="scout">01 · Editor Detective</button>
+        <button data-v="workflow">02 · Workflow Ops</button>
+        <button data-v="lab">03 · 2D Object Lab</button>
+        <button data-v="asset">04 · Asset Import</button>
+        <button data-v="debug">05 · Debug & Rescue</button>
+        <button data-v="exam">06 · Final Evaluation</button>
+      </nav>
+      <div class="box small"><b>RULE:</b> Explore, experiment and reason. This mission is a simulator, not the actual Unity application.</div>
+    </aside>
+
+    <main class="panel">
+      <section class="view active" id="home">
+        <div class="eyebrow">OBJECTIVES</div>
+        <h2>Command Center</h2>
+        <p class="muted">Complete the operations and earn your Editor Explorer status.</p>
+        <div class="grid">
+          <div class="card"><div>⌖</div><h3>Editor Detective</h3><p>Explore the editor layout. Click regions of a simulated Unity workspace.</p><button onclick="go('scout')">Start →</button></div>
+          <div class="card"><div>⇄</div><h3>Workflow Ops</h3><p>Match practical tasks to the appropriate window.</p><button onclick="go('workflow')">Start →</button></div>
+          <div class="card"><div>◈</div><h3>2D Object Lab</h3><p>Create shapes, select and change properties.</p><button onclick="go('lab')">Start →</button></div>
+          <div class="card"><div>⬇</div><h3>Asset Import</h3><p>Simulate Package Manager and My Assets.</p><button onclick="go('asset')">Start →</button></div>
+          <div class="card"><div>⚠</div><h3>Debug & Rescue</h3><p>Investigate common editor misunderstandings.</p><button onclick="go('debug')">Start →</button></div>
+          <div class="card"><div>✦</div><h3>Final Evaluation</h3><p>Five questions. Score at least four to pass.</p><button onclick="go('exam')">Start →</button></div>
+        </div>
+        <div class="box">
+          <b>Progress</b>
+          <div class="progress"><div id="progress"></div></div>
+          <p id="progtext" class="muted small">0/6 operations complete</p>
+          <div class="badge locked" id="mainBadge">⌘&nbsp;<div><b>EDITOR EXPLORER</b><div class="small muted">Certification pending</div></div></div>
+        </div>
+      </section>
+
+      <section class="view" id="scout">
+        <div class="eyebrow">OPERATION 01 · SCOUT</div>
+        <h2>Editor Detective</h2>
+        <p>Click each window or region to reveal its purpose. Visit at least <b>5 regions</b> to unlock completion.</p>
+        <div class="unity">
+          <div class="bar"><span>Unity Editor · Sample Scene</span><span>◻ ◻ ×</span></div>
+          <div class="toolbar">
+            <button class="tool active" title="Hand tool — pan the view">✋ Hand</button>
+            <button class="tool" title="Move tool — translate selected object">↔ Move</button>
+            <button class="tool" title="Rotate tool">↻ Rotate</button>
+            <button class="tool" title="Scale tool">⤢ Scale</button>
+            <button class="tool" title="Rect tool — used mainly in 2D / UI">▭ Rect</button>
+          </div>
+          <div class="ue">
+            <div class="pane" onclick="reveal(this,'Hierarchy','Lists GameObjects in the currently loaded scene. Select, organize and parent objects here.')">
+              <h4>HIERARCHY</h4>
+              <div class="treeitem">▸ Main Camera</div>
+              <div class="treeitem">▸ Light</div>
+              <div class="treeitem">▸ Player</div>
+              <div class="muted">Click to investigate</div>
+            </div>
+            <div class="pane scene" onclick="reveal(this,'Scene View','The editable workspace for positioning, rotating, scaling and arranging objects. This is not necessarily what the player sees.')">
+              <div class="shape square" style="position:static"></div>
+            </div>
+            <div class="pane" onclick="reveal(this,'Inspector','Displays components and properties of the selected GameObject or asset. You can edit values here.')">
+              <h4>INSPECTOR</h4>
+              <div class="treeitem">Transform ⌄</div>
+              <div class="treeitem">Position 0,0,0</div>
+              <div class="treeitem">Rotation 0,0,0</div>
+              <div class="treeitem">Scale 1,1,1</div>
+              <div class="muted">Click to investigate</div>
+            </div>
+          </div>
+          <div class="pane" style="background:#0d1520" onclick="reveal(this,'Project Window','Shows the project files and folders: assets, scripts, scenes, materials and imported content.')">
+            <h4>PROJECT</h4>▸ Assets&nbsp;&nbsp;▸ Scenes&nbsp;&nbsp;▸ Scripts&nbsp;&nbsp;▸ Materials
+          </div>
+          <div class="pane" style="background:#0c1015" onclick="reveal(this,'Console','Shows logs, warnings and errors produced by Unity. Read messages to investigate issues.')">
+            <h4>CONSOLE</h4>● logs&nbsp;&nbsp;⚠ warnings&nbsp;&nbsp;✖ errors
+          </div>
+        </div>
+        <div class="box">
+          <h3 id="rtitle">Investigation log</h3>
+          <p id="rdesc" class="muted">Click a workspace region to reveal its purpose.</p>
+          <p class="small muted" id="scoutCount">0 / 5 regions visited</p>
+          <button class="secondary" id="scoutBtn" onclick="complete('scout')" disabled>Complete scouting ✓</button>
+        </div>
+      </section>
+
+      <section class="view" id="workflow">
+        <div class="eyebrow">OPERATION 02 · DECISION MAKING</div>
+        <h2>Workflow Ops</h2>
+        <p class="muted">Choose the window for the task. Feedback explains the answer.</p>
+        <div id="wf"></div>
+      </section>
+
+      <section class="view" id="lab">
+        <div class="eyebrow">OPERATION 03 · SANDBOX</div>
+        <h2>2D Object Lab</h2>
+        <p>Build a tiny mock scene, select objects and experiment with their transforms.</p>
+        <div class="unity">
+          <div class="bar"><span>Sample Scene · Simulation</span><span>2D</span></div>
+          <div class="ue">
+            <div class="pane" style="cursor:default">
+              <h4>HIERARCHY</h4>
+              <div id="tree"></div>
+              <button class="secondary" onclick="addShape()">＋ Add shape</button>
+            </div>
+            <div class="pane scene" id="sc" style="cursor:default"></div>
+            <div class="pane" style="cursor:default">
+              <h4>INSPECTOR · MOCK</h4>
+              <div class="fields" id="ins">Select a shape</div>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <h3>Mini challenge</h3>
+          <p class="muted small">Add three shapes, select each and experiment with Scale/Rotation. What does the Hierarchy help you do?</p>
+          <textarea id="observation" rows="3" placeholder="Write your observation..."></textarea>
+          <button class="secondary" id="labBtn" onclick="saveLab()">Save & complete</button>
+          <p id="saved" class="small muted"></p>
+        </div>
+      </section>
+
+      <section class="view" id="asset">
+        <div class="eyebrow">OPERATION 04 · GUIDED SIMULATION</div>
+        <h2>Asset Import Protocol</h2>
+        <p>Simulate the workflow for Unity Playground from My Assets.</p>
+        <div class="box">
+          <div class="steps" id="stepbar"></div>
+          <div id="pkg"></div>
+          <button class="secondary" id="back" onclick="pkgBack()">← Back</button>
+          <button class="primary" id="next" onclick="pkgNext()">Proceed →</button>
+        </div>
+        <div class="box small">
+          <b>Remember:</b> Download makes an asset available locally if needed. Import brings selected asset content into the project. Imported files appear in Project—not automatically in the Hierarchy. UI may differ between Unity versions.
+        </div>
+      </section>
+
+      <section class="view" id="debug">
+        <div class="eyebrow">OPERATION 05 · RECOVERY</div>
+        <h2>Debug & Rescue</h2>
+        <p>Pick the most sensible next action.</p>
+        <div id="dq"></div>
+      </section>
+
+      <section class="view" id="exam">
+        <div class="eyebrow">OPERATION 06 · CERTIFICATION</div>
+        <h2>Final Evaluation</h2>
+        <p>5 questions · pass mark 4/5.</p>
+        <div id="fq"></div>
+      </section>
+    </main>
+  </div>
+  <footer>UNITY EDITOR ACADEMY · TRAINING MOCK-UP</footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
